@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Исчезающие народы — презентация</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family: "Segoe UI", "PT Sans", Arial, sans-serif;
+    background:#0d1117; color:#eef2f7; overflow:hidden;
+  }
+  .track {
+    display:flex; height:100vh; overflow-x:auto; overflow-y:hidden;
+    scroll-snap-type:x mandatory; cursor:grab; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch; user-select:none;
+  }
+  .track::-webkit-scrollbar { display:none; }
+  .track.dragging { cursor:grabbing; scroll-snap-type:none; }
+  .slide {
+    flex:0 0 auto; width:min(920px, 92vw); height:100%;
+    scroll-snap-align:center; margin:0 2vw;
+    display:flex; align-items:center; justify-content:center; gap:2.5rem;
+    padding:3vh 3vw; background:linear-gradient(160deg,#151b26,#0d1117);
+    border:1px solid #232b3a; border-radius:22px;
+  }
+  .slide-title {
+    background-size:cover; background-position:center; border-radius:22px;
+    justify-content:center; position:relative;
+  }
+  .title-overlay {
+    position:absolute; inset:0; border-radius:22px;
+    background:linear-gradient(180deg, rgba(8,12,20,.45), rgba(8,12,20,.88));
+  }
+  .title-content { position:relative; text-align:center; z-index:1; }
+  .kicker { letter-spacing:.35em; text-transform:uppercase; color:#8fb8ff; font-size:clamp(.75rem,1.6vw,1.05rem); }
+  .title-content h1 {
+    font-size:clamp(2.2rem,6.5vw,4.6rem); margin:.4em 0; line-height:1.08;
+    text-shadow:0 4px 30px rgba(0,0,0,.6);
+  }
+  .subtitle { font-size:clamp(1rem,2.4vw,1.5rem); color:#cdd8ea; }
+  .hint { margin-top:2.4rem; color:#9fb0c8; font-size:clamp(.85rem,1.8vw,1.05rem); }
+  .photo-wrap {
+    flex:1.15; min-width:0; height:min(78vh, 720px);
+    border-radius:16px; overflow:hidden; background:#1b2330;
+    box-shadow:0 18px 50px rgba(0,0,0,.5);
+  }
+  .photo-wrap img {
+    width:100%; height:100%; object-fit:cover; display:block;
+    pointer-events:none;
+  }
+  .info { flex:1; min-width:260px; max-width:340px; }
+  .badge {
+    display:inline-block; padding:.35em .9em; border-radius:999px;
+    border:1px solid var(--accent,#4f9cf7); color:var(--accent,#4f9cf7);
+    font-size:.85rem; letter-spacing:.15em; margin-bottom:1rem;
+  }
+  .info h2, .author-card h2 { font-size:clamp(1.8rem,4vw,2.9rem); color:#fff; }
+  .region { color:var(--accent,#4f9cf7); font-weight:600; margin:.35em 0 1em; }
+  .info ul { list-style:none; }
+  .info li {
+    position:relative; padding-left:1.4em; margin:.75em 0;
+    color:#cdd8ea; line-height:1.45; font-size:clamp(.95rem,1.8vw,1.1rem);
+  }
+  .info li::before {
+    content:""; position:absolute; left:0; top:.55em;
+    width:.55em; height:.55em; border-radius:50%; background:var(--accent,#4f9cf7);
+  }
+  .caption { margin-top:1.4em; color:#7d8ba3; font-size:.85rem; font-style:italic; }
+  .slide-author { justify-content:center; }
+  .author-card {
+    text-align:center; max-width:520px; padding:2.5rem;
+    border:1px solid #2a3448; border-radius:18px; background:#131a26;
+  }
+  .author-icon { font-size:3.2rem; margin-bottom:.6rem; }
+  .author-card h2 { margin:.5em 0 .8em; }
+  .author-lines p {
+    font-size:clamp(1rem,2vw,1.25rem); color:#cdd8ea; margin:.5em 0;
+  }
+  .dots {
+    position:fixed; bottom:18px; left:0; right:0;
+    display:flex; justify-content:center; gap:10px; z-index:10;
+  }
+  .dot {
+    width:11px; height:11px; border-radius:50%; border:none;
+    background:#3a465c; cursor:pointer; transition:.25s;
+  }
+  .dot.active { background:#eef2f7; transform:scale(1.25); }
+  @media (max-width:760px) {
+    .slide { flex-direction:column; gap:1.2rem; padding:2vh 5vw; }
+    .photo-wrap { width:100%; height:46vh; }
+    .info { max-width:100%; }
+  }
+</style>
+</head>
+<body>
+  <div class="track" id="track">
+    <section class="slide slide-title" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Nenets%20reindeer%20sledge.jpg?width=1600')">
+      <div class="title-overlay"></div>
+      <div class="title-content">
+        <p class="kicker">Презентация</p>
+        <h1>Исчезающие народы</h1>
+        <p class="subtitle">Коренные малочисленные народы России</p>
+        <p class="hint">Потяните слайды мышкой, чтобы листать &rarr;</p>
+      </div>
+    </section>
+    <section class="slide" style="--accent:#4f9cf7">
+      <div class="photo-wrap"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%A1mi%20traditional%20costumes%2C%20Lovozero%2C%20Kola%20Peninsula%2C%20Russia.jpg?width=1600" alt="Саамы" draggable="false"></div>
+      <div class="info">
+        <div class="badge">02 / 07</div>
+        <h2>Саамы</h2>
+        <p class="region">Кольский полуостров</p>
+        <ul><li>Коренной народ Кольского полуострова; в России живёт около 1,5–2 тысяч саамов</li><li>Традиционные занятия — оленеводство, рыбалка и охота</li><li>Гакти — традиционная одежда, расшитая яркими узорами</li></ul>
+        <p class="caption">Саамы Кольского полуострова в традиционных костюмах</p>
+      </div>
+    </section>
+    <section class="slide" style="--accent:#f7a54f">
+      <div class="photo-wrap"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Itelmeni%201.JPG?width=1600" alt="Ительмены" draggable="false"></div>
+      <div class="info">
+        <div class="badge">03 / 07</div>
+        <h2>Ительмены</h2>
+        <p class="region">Камчатка</p>
+        <ul><li>Коренной народ Камчатки; численность — около двух тысяч человек</li><li>Главное занятие — рыболовство, особенно ловля лосося</li><li>Главный праздник — Алхалалай, день благодарения природе</li></ul>
+        <p class="caption">Ительмены (архивная фотография, Wikimedia Commons)</p>
+      </div>
+    </section>
+    <section class="slide" style="--accent:#5fd08a">
+      <div class="photo-wrap"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A3%D0%B4%D1%8D%D0%B3%D0%B5%D0%B5%D1%86%20%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%20%D0%B1%D0%B0%D1%82%20%D1%84%D0%BE%D1%82%D0%BE1.JPG?width=1600" alt="Удэгейцы" draggable="false"></div>
+      <div class="info">
+        <div class="badge">04 / 07</div>
+        <h2>Удэгейцы</h2>
+        <p class="region">Приморский край</p>
+        <ul><li>Народ уссурийской тайги; по переписи 2010 года — около 1,7 тысячи человек</li><li>Охотники и рыболовы; жизнь народа описал В. К. Арсеньев в книгах о Дерсу Узала</li><li>Долблёные лодки «баты» — традиционный транспорт рек</li></ul>
+        <p class="caption">Удэгеец строит традиционную лодку-бат</p>
+      </div>
+    </section>
+    <section class="slide" style="--accent:#b07df7">
+      <div class="photo-wrap"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nivkh%20People.JPG?width=1600" alt="Нивхи" draggable="false"></div>
+      <div class="info">
+        <div class="badge">05 / 07</div>
+        <h2>Нивхи</h2>
+        <p class="region">Сахалин и Приамурье</p>
+        <ul><li>Коренной народ Сахалина и низовьев Амура; около 4,5 тысячи человек</li><li>Нивхский язык — изолят: родственников у него в мире нет</li><li>Традиции — рыболовство, ездовые собаки и культ медведя</li></ul>
+        <p class="caption">Нивхи, историческая фотография</p>
+      </div>
+    </section>
+    <section class="slide" style="--accent:#f76f6f">
+      <div class="photo-wrap"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9B%D1%83%D0%B6%D0%B8%D1%86%D1%8B%2C%20%D0%BC%D1%83%D0%B7%D0%B5%D0%B9%20%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B%20%282%29.jpg?width=1600" alt="Водь" draggable="false"></div>
+      <div class="info">
+        <div class="badge">06 / 07</div>
+        <h2>Водь</h2>
+        <p class="region">Ленинградская область</p>
+        <ul><li>Один из самых малочисленных народов России — по переписи 2010 года всего 64 человека</li><li>Коренное население западной части Ленинградской области</li><li>Сохраняют уникальный финно-угорский язык, песни и костюм</li></ul>
+        <p class="caption">Музей водской культуры в деревне Лужицы</p>
+      </div>
+    </section>
+    <section class="slide slide-author" style="--accent:#ffd166">
+      <div class="author-card">
+        <div class="author-icon">&#127891;</div>
+        <div class="badge">07 / 07</div>
+        <h2>Кем была сделана презентация</h2>
+        <div class="author-lines"><p>Выполнил: Гончаров Михаил</p><p>7а класса</p><p>Год: 2026год</p></div>
+        <p class="каламбурчик на последок: Ты экватор искал на глобусе, Крутил его, как диджей на русском: Круть — Америка, Круть — Африка снова, А нашёл его только под линейкой в тетрадке, красавчик".</p>
+      </div>
+    </section>
+  </div>
+  <div class="dots" id="dots"><button class="dot" data-i="0" aria-label="Слайд 1"></button><button class="dot" data-i="1" aria-label="Слайд 2"></button><button class="dot" data-i="2" aria-label="Слайд 3"></button><button class="dot" data-i="3" aria-label="Слайд 4"></button><button class="dot" data-i="4" aria-label="Слайд 5"></button><button class="dot" data-i="5" aria-label="Слайд 6"></button><button class="dot" data-i="6" aria-label="Слайд 7"></button></div>
+<script>
+  const track = document.getElementById('track');
+  const slides = Array.from(track.children);
+  const dots = Array.from(document.querySelectorAll('.dot'));
+
+  function slideCenter(i) {
+    const s = slides[i];
+    return s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2;
+  }
+  function goTo(i, smooth = true) {
+    track.scrollTo({ left: slideCenter(i), behavior: smooth ? 'smooth' : 'auto' });
+  }
+  function currentSlide() {
+    const pos = track.scrollLeft + track.clientWidth / 2;
+    let best = 0, bestD = Infinity;
+    slides.forEach((s, i) => {
+      const c = s.offsetLeft + s.offsetWidth / 2;
+      const d = Math.abs(c - pos);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
+  function updateDots() {
+    const cur = currentSlide();
+    dots.forEach((d, i) => d.classList.toggle('active', i === cur));
+  }
+  dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.i)));
+
+  let isDown = false, startX = 0, startScroll = 0, dragged = false;
+  track.addEventListener('pointerdown', e => {
+    isDown = true; dragged = false;
+    startX = e.clientX; startScroll = track.scrollLeft;
+    track.classList.add('dragging');
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointermove', e => {
+    if (!isDown) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6) dragged = true;
+    track.scrollLeft = startScroll - dx;
+  });
+  function endDrag() {
+    if (!isDown) return;
+    isDown = false;
+    track.classList.remove('dragging');
+    goTo(currentSlide());
+  }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('scroll', () => requestAnimationFrame(updateDots));
+  window.addEventListener('resize', () => goTo(currentSlide(), false));
+  updateDots();
+
+  document.addEventListener('keydown', e => {
+    const cur = currentSlide();
+    if (e.key === 'ArrowRight') goTo(Math.min(cur + 1, slides.length - 1));
+    if (e.key === 'ArrowLeft') goTo(Math.max(cur - 1, 0));
+  });
+</script>
+</body>
+</html>
